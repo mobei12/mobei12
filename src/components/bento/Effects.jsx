@@ -88,23 +88,3 @@ export function ScrambleText({ text, className }) {
   }, [text]);
   return <span className={className} aria-label={text}>{out}</span>;
 }
-
-/** 数字滚动 */
-export function CountUp({ to, duration = 1200 }) {
-  const [n, setN] = useState(to);
-  const ref = useRef(null);
-  useEffect(() => {
-    if (reduced() || !('IntersectionObserver' in window)) return;
-    setN(0);
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const t0 = performance.now();
-      const step = (t) => { const p = Math.min(1, (t - t0) / duration); setN(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    });
-    ref.current && io.observe(ref.current);
-    return () => io.disconnect();
-  }, [to]);
-  return <span ref={ref}>{n}</span>;
-}

@@ -5,8 +5,8 @@ export default defineConfig({
   root: path.join(__dirname, 'docs'),
   globalStyles: path.join(__dirname, 'styles/global.css'),
   lang: 'zh',
-  title: '漠北',
-  description: '记录分享和分享我的文章，',
+  title: '漠北 · AI Agent 前端架构',
+  description: '漠北，10 年前端 / 全栈经验，专注 AI Agent 前端架构：A2UI 生成式 UI、流式卡片、Widget 协议与前端工程化。',
   icon: '/mobei_icon.png',
   logo: {
     light: '/homepage_light_icon.png',
