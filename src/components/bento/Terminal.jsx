@@ -15,7 +15,7 @@ const CMDS = {
   ],
   work: () => { if (typeof window !== 'undefined') setTimeout(() => { window.location.href = withBase('/work/'); }, 400); return ['正在打开 /work/ ...']; },
   stack: () => ['frontend: React 19, TypeScript, Vite, Tailwind, Vue, Svelte', 'backend : Go (Gin/GORM), Node.js, Express', 'tooling : Turborepo, pnpm, Tauri, Rsbuild, webpack, Git', 'learning: Rust 🦀'],
-  projects: () => ['React-ts-webpack  React + TS + Webpack 模板', 'proxychains-rs    Rust 版 proxychains', 'vite-svelte       Vite + Svelte playground'],
+  projects: () => ['React-ts-webpack     React + TS + Webpack 模板', 'nodeMongo            Express + TypeScript + MongoDB 后端服务', 'vite-svelte          Vite + Svelte + ECharts 图表练习', 'agent-streaming-ui   生成式 UI / 流式卡片公开演示（建设中）'],
 };
 
 export default function Terminal() {

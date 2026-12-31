@@ -48,6 +48,8 @@ jobs:
 
   # Deployment job
   deploy:
+    # github-pages 环境只允许 main 部署；PR 只跑 build，避免误发到线上。
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
